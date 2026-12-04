@@ -3,10 +3,15 @@ package games.genericgames;
 import games.players.Player;
 import games.utils.Utils;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 
 
+/**
+ * Implémentation du jeu de Morpion pour l'interface générique des jeux.
+ */
 public class TicTacToe extends AbstractGame {
 
     protected String[][] grille;
@@ -288,5 +293,30 @@ public class TicTacToe extends AbstractGame {
         nouveauJeu.joueurCourantEstJ1 = this.joueurCourantEstJ1;
 
         return nouveauJeu;
+    }
+
+    /**
+     * Compare cette partie de Morpion à un autre objet selon son plateau et son état courant.
+     * @param o L'objet à comparer
+     * @return True si l'objet représente le même état de partie, false sinon
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof TicTacToe ticTacToe)) return false;
+        return joueurCourantEstJ1 == ticTacToe.joueurCourantEstJ1
+                && Objects.equals(getJoueurUn(), ticTacToe.getJoueurUn())
+                && Objects.equals(getJoueurDeux(), ticTacToe.getJoueurDeux())
+                && Arrays.deepEquals(grille, ticTacToe.grille);
+    }
+
+    /**
+     * Calcule le code de hachage à partir du plateau et de l'état courant de la partie.
+     * @return Le code de hachage de cette partie
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(getJoueurUn(), getJoueurDeux(), joueurCourantEstJ1,
+                Arrays.deepHashCode(grille));
     }
 }

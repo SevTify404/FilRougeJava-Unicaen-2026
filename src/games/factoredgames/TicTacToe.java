@@ -2,6 +2,9 @@ package games.factoredgames;
 
 import games.utils.Utils;
 
+/**
+ * Implémentation du jeu de Morpion basée sur la classe de jeu factorisée.
+ */
 public class TicTacToe extends AbstractGame {
 
     protected String[][] grille;

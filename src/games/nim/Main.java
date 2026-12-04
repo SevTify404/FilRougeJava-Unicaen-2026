@@ -1,7 +1,14 @@
 package games.nim;
 import gamestests.nim.NimTests;
 
+/**
+ * Lance les tests de l'implémentation classique du jeu de Nim.
+ */
 public class Main{
+    /**
+     * Point d'entrée des tests du jeu de Nim.
+     * @param args Les arguments en ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
         boolean ok = true;
         NimTests nimTester = new NimTests();

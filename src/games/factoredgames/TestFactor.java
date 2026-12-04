@@ -3,8 +3,14 @@ package games.factoredgames;
 import gamestests.factoredgames.NimTests;
 import gamestests.factoredgames.TicTacToeTests;
 
-
+/**
+ * Lance les tests des implémentations de jeux factorisées.
+ */
 public class TestFactor {
+    /**
+     * Point d'entrée des tests des jeux factorisés.
+     * @param args Les arguments en ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
 
         boolean ok = true;

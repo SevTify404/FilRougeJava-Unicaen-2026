@@ -3,7 +3,11 @@ package games.genericgames;
 import games.players.Player;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
+/**
+ * Implémentation du jeu de Nim pour l'interface générique des jeux.
+ */
 public class Nim extends AbstractGame{
 
     private final int tailleInitialeDuTas;
@@ -164,6 +168,33 @@ public class Nim extends AbstractGame{
         laCopie.joueurCourantEstJ1 = this.joueurCourantEstJ1;
 
         return laCopie;
+    }
+
+    /**
+     * Compare cette partie de Nim à un autre objet selon ses règles et son état courant.
+     * @param o L'objet à comparer
+     * @return True si l'objet représente le même état de partie, false sinon
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Nim nim)) return false;
+        return tailleInitialeDuTas == nim.tailleInitialeDuTas
+                && nombreMaxAlumetteRetirableEnUnCoup == nim.nombreMaxAlumetteRetirableEnUnCoup
+                && nombreCourantAlumettes == nim.nombreCourantAlumettes
+                && joueurCourantEstJ1 == nim.joueurCourantEstJ1
+                && Objects.equals(getJoueurUn(), nim.getJoueurUn())
+                && Objects.equals(getJoueurDeux(), nim.getJoueurDeux());
+    }
+
+    /**
+     * Calcule le code de hachage à partir des règles et de l'état courant de la partie.
+     * @return Le code de hachage de cette partie
+     */
+    @Override
+    public int hashCode() {
+        return Objects.hash(tailleInitialeDuTas, nombreMaxAlumetteRetirableEnUnCoup,
+                nombreCourantAlumettes, joueurCourantEstJ1, getJoueurUn(), getJoueurDeux());
     }
 
 

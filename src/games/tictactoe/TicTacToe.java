@@ -1,5 +1,8 @@
 package games.tictactoe;
 
+/**
+ * Implémentation classique du jeu de Morpion pour deux joueurs.
+ */
 public class TicTacToe {
 
     protected String[][] grille;

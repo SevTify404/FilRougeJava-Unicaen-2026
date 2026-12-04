@@ -21,8 +21,8 @@ echo "=== 2. TestFactor ==="
 java -cp build:lib/gamestests.jar games.factoredgames.TestFactor
 echo ""
 
-# 3. TestPlayers (Human et RandomPlayer)
-echo "=== 3. TestPlayers ==="
+# 3. TestPlayers (Human, RandomPlayer, Negamax et Negamax avec cache)
+echo "=== 3. TestPlayers (avec tests Negamax) ==="
 java -cp build:lib/gamestests.jar games.players.TestPlayers
 echo ""
 
