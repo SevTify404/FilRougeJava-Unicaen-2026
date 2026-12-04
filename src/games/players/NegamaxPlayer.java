@@ -7,6 +7,9 @@ import games.genericgames.Game;
  */
 public class NegamaxPlayer implements Player {
 
+    /**
+     * Crée un joueur utilisant l'algorithme négamax.
+     */
     public NegamaxPlayer() {
     }
 

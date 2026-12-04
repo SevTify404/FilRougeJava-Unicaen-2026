@@ -9,6 +9,9 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 
+/**
+ * Implémentation du jeu de Morpion pour l'interface générique des jeux.
+ */
 public class TicTacToe extends AbstractGame {
 
     protected String[][] grille;
@@ -292,6 +295,11 @@ public class TicTacToe extends AbstractGame {
         return nouveauJeu;
     }
 
+    /**
+     * Compare cette partie de Morpion à un autre objet selon son plateau et son état courant.
+     * @param o L'objet à comparer
+     * @return True si l'objet représente le même état de partie, false sinon
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -302,6 +310,10 @@ public class TicTacToe extends AbstractGame {
                 && Arrays.deepEquals(grille, ticTacToe.grille);
     }
 
+    /**
+     * Calcule le code de hachage à partir du plateau et de l'état courant de la partie.
+     * @return Le code de hachage de cette partie
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getJoueurUn(), getJoueurDeux(), joueurCourantEstJ1,

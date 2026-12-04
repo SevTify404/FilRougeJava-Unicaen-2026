@@ -1,7 +1,14 @@
 package games.tictactoe;
 import gamestests.tictactoe.TicTacToeWithHintsTests;
 
+/**
+ * Lance les tests de la variante du Morpion avec indices.
+ */
 public class TestTicTacToeWithHints {
+    /**
+     * Point d'entrée des tests du Morpion avec indices.
+     * @param args Les arguments en ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
         boolean ok = true;
         TicTacToeWithHintsTests tester = new TicTacToeWithHintsTests();

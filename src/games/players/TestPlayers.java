@@ -8,7 +8,14 @@ import games.genericgames.Game;
 import games.genericgames.Nim;
 import games.genericgames.TicTacToe;
 
+/**
+ * Lance les tests des différentes stratégies de joueurs.
+ */
 public class TestPlayers {
+    /**
+     * Point d'entrée des tests des joueurs et des parties automatisées.
+     * @param args Les arguments en ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
         boolean ok = true;
         HumanTests humanTester = new HumanTests();
@@ -30,6 +37,10 @@ public class TestPlayers {
         System.out.println(ok ? "All tests OK" : "At least one test KO");
     }
 
+    /**
+     * Vérifie le résultat de parties de Nim et de Morpion jouées par Négamax.
+     * @return True si les gagnants attendus sont obtenus, false sinon
+     */
     private static boolean testNimAndTicTacToe() {
         Player first = new NegamaxPlayer();
         Player second = new NegamaxPlayer();
@@ -62,6 +73,10 @@ public class TestPlayers {
         return nimAvecBeaucoupDAllumettes.getWinner() == first;
     }
 
+    /**
+     * Fait jouer les joueurs jusqu'à la fin de la partie.
+     * @param game Le jeu à terminer
+     */
     private static void jouerJusquaLaFin(Game game) {
         while (!game.isOver()) {
             Player joueurCourant = game.getCurrentPlayer();

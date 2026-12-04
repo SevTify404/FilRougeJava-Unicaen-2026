@@ -5,7 +5,14 @@ import gamestests.genericgames.NimTests;
 import gamestests.genericgames.TicTacToeTests;
 import gamestests.genericgames.TicTacToeWithHintsTests;
 
+/**
+ * Lance les tests des implémentations génériques de jeux.
+ */
 public class GenericGameTest {
+    /**
+     * Point d'entrée des tests des jeux génériques.
+     * @param args Les arguments en ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
         boolean ok = true;
         AbstractGameTests abstractGameTester = new AbstractGameTests();

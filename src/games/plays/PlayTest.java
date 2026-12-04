@@ -14,8 +14,15 @@ import games.players.Player;
 import games.players.RandomPlayer;
 import games.utils.Utils;
 
+/**
+ * Configure et lance une partie en demandant les joueurs et le jeu à utiliser.
+ */
 public class PlayTest {
     
+    /**
+     * Point d'entrée permettant de configurer puis de lancer une partie.
+     * @param args Les arguments en ligne de commande (non utilisés)
+     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Player player1 = choisirJoueur(scanner, 1);
@@ -26,6 +33,12 @@ public class PlayTest {
         scanner.close();
     }
 
+    /**
+     * Demande à l'utilisateur de choisir le type et le nom du joueur.
+     * @param scanner Le Scanner utilisé pour lire les choix
+     * @param numeroJoueur Le numéro du joueur à configurer
+     * @return Le joueur correspondant au choix effectué
+     */
     private static Player choisirJoueur(Scanner scanner, int numeroJoueur) {
         System.out.println("Type du joueur " + numeroJoueur + " :");
         System.out.println("1. Humain");
@@ -46,6 +59,13 @@ public class PlayTest {
         };
     }
 
+    /**
+     * Demande à l'utilisateur de choisir et de configurer le jeu.
+     * @param scanner Le Scanner utilisé pour lire les choix
+     * @param player1 Le premier joueur de la partie
+     * @param player2 Le deuxième joueur de la partie
+     * @return Le jeu correspondant au choix effectué
+     */
     private static Game choisirJeu(Scanner scanner, Player player1, Player player2) {
         System.out.println("Jeu :");
         System.out.println("1. Nim");

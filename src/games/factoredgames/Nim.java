@@ -1,5 +1,8 @@
 package games.factoredgames;
 
+/**
+ * Implémentation du jeu de Nim basée sur la classe de jeu factorisée.
+ */
 public class Nim extends AbstractGame{
 
     private final int tailleInitialeDuTas;

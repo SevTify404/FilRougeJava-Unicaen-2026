@@ -5,6 +5,9 @@ import games.utils.Utils;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Variante du Morpion factorisé qui indique les cases où l'adversaire peut gagner.
+ */
 public class TicTacToeWithHints extends TicTacToe {
 
     private List<Integer> hints;

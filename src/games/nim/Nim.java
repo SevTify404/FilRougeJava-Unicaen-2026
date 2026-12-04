@@ -1,5 +1,8 @@
 package games.nim;
 
+/**
+ * Implémentation classique du jeu de Nim à deux joueurs.
+ */
 public class Nim {
 
     private final int tailleInitialeDuTas;

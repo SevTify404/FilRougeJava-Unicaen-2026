@@ -3,7 +3,9 @@ package games.utils;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-/// Classe utilitaire pour des fonctions générales qui ne dépendent pas forcément des jeux
+/**
+ * Fournit des fonctions générales utiles aux jeux.
+ */
 public class Utils {
 
 
@@ -82,6 +84,15 @@ public class Utils {
         return entierBase3 % 3;
     }
 
+    /**
+     * Récupère un entier compris entre les bornes indiquées, incluses.
+     * Redemande la saisie tant que la valeur ne respecte pas ces bornes.
+     * @param scanner Le Scanner utilisé pour lire l'entrée standard
+     * @param message Le message affiché avant la saisie
+     * @param minimum La valeur minimale autorisée
+     * @param maximum La valeur maximale autorisée
+     * @return La valeur saisie comprise entre minimum et maximum
+     */
     public static int recupererEntierAvecBornes(Scanner scanner, String message, int minimum, int maximum) {
         while (true) {
             System.out.print(message);

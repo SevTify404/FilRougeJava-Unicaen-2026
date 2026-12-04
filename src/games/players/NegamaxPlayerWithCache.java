@@ -12,6 +12,9 @@ public class NegamaxPlayerWithCache extends NegamaxPlayer {
 
     private final Map<Game, Integer> evaluations;
 
+    /**
+     * Crée un joueur négamax avec un cache d'évaluations vide.
+     */
     public NegamaxPlayerWithCache() {
         this.evaluations = new HashMap<>();
     }
