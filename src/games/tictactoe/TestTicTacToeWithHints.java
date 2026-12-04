@@ -2,7 +2,7 @@ package games.tictactoe;
 import gamestests.tictactoe.TicTacToeWithHintsTests;
 
 public class TestTicTacToeWithHints {
-    public static void main() {
+    public static void main(String[] args) {
         boolean ok = true;
         TicTacToeWithHintsTests tester = new TicTacToeWithHintsTests();
         ok = ok && tester.testGetCurrentPlayer();
