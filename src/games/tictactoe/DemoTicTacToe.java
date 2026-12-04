@@ -1,7 +1,6 @@
 package games.tictactoe;
 
-import games.utils.Utils;
-
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -43,6 +42,28 @@ public class DemoTicTacToe {
         scanner.close();
     }
 
+    /**
+     * Récupère une valeur entière saisie au clavier en gérant les erreurs de saisie.
+     * Redemande la saisie tant que l'utilisateur n'entre pas un nombre entier valide.
+     * @param unScanner Le Scanner utilisé pour lire l'entrée standard
+     * @return La valeur entière saisie par l'utilisateur
+     */
+    private static int recupererValeurEntierreAuClavier(Scanner unScanner) {
+        int valeur = 0;
+        boolean saisieValide = false;
+
+        while (!saisieValide) {
+            try {
+                valeur = unScanner.nextInt();
+                saisieValide = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Erreur, il faut entrer un nombre entier valide.");
+                unScanner.next(); // Consomme et ignore l'entrée incorrecte pour éviter une boucle infinie
+            }
+        }
+
+        return valeur;
+    }
 
     /**
      * Récupère un coup valide pour le jeu de Morpion en demandant à l'utilisateur.
@@ -60,9 +81,9 @@ public class DemoTicTacToe {
         while (!coupValide) {
             System.out.println("Votre coup :");
             System.out.println("- Rangée ?");
-            ligne = Utils.recupererValeurEntierreAuClavier(unScanner);
+            ligne = recupererValeurEntierreAuClavier(unScanner);
             System.out.println("- Colonne ?");
-            colonne = Utils.recupererValeurEntierreAuClavier(unScanner);
+            colonne = recupererValeurEntierreAuClavier(unScanner);
 
             if (ticTacToeInstance.isValid(ligne, colonne)) {
                 coupValide = true;
@@ -76,31 +97,18 @@ public class DemoTicTacToe {
 
     /**
      * Initialise une nouvelle partie de Morpion en demandant les paramètres à l'utilisateur.
-     * Récupère les noms des deux joueurs et demande s'ils souhaitent jouer avec des indices.
-     * Retourne une instance de TicTacToeWithHints si les indices sont activés, sinon une instance de TicTacToe classique.
+     * Récupère les noms des deux joueurs.
      * @param unScanner Le Scanner utilisé pour lire l'entrée standard
      * @return Une nouvelle instance de TicTacToe configurée avec les paramètres saisis
      */
     private static TicTacToe initialiserJeu(Scanner unScanner) {
-
-        TicTacToe game;
         System.out.println("Nom du joueur 1 : ");
         String nameJ1 = unScanner.next();
 
         System.out.println("Nom du joueur 2 : ");
         String nameJ2 = unScanner.next();
 
-        System.out.println("Voulez vous jouer avec des indices ? oui ou non : ?");
-
-        String answer = unScanner.next();
-        if (answer.equals("oui")) {
-            System.out.println("hints");
-            game = new TicTacToeWithHints(nameJ1, nameJ2);
-        } else {
-            game = new TicTacToe(nameJ1, nameJ2);
-        }
-
-        return game;
+        return new TicTacToe(nameJ1, nameJ2);
     }
 
 }
