@@ -3,8 +3,10 @@ package games.genericgames;
 import games.players.Player;
 import games.utils.Utils;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Objects;
 
 
 public class TicTacToe extends AbstractGame {
@@ -288,5 +290,21 @@ public class TicTacToe extends AbstractGame {
         nouveauJeu.joueurCourantEstJ1 = this.joueurCourantEstJ1;
 
         return nouveauJeu;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof TicTacToe ticTacToe)) return false;
+        return joueurCourantEstJ1 == ticTacToe.joueurCourantEstJ1
+                && Objects.equals(getJoueurUn(), ticTacToe.getJoueurUn())
+                && Objects.equals(getJoueurDeux(), ticTacToe.getJoueurDeux())
+                && Arrays.deepEquals(grille, ticTacToe.grille);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getJoueurUn(), getJoueurDeux(), joueurCourantEstJ1,
+                Arrays.deepHashCode(grille));
     }
 }

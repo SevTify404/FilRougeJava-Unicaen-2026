@@ -81,4 +81,19 @@ public class Utils {
     public static int trouverColonneDepuisEntierBase3(int entierBase3) {
         return entierBase3 % 3;
     }
+
+    public static int recupererEntierAvecBornes(Scanner scanner, String message, int minimum, int maximum) {
+        while (true) {
+            System.out.print(message);
+            if (scanner.hasNextInt()) {
+                int valeur = scanner.nextInt();
+                if (valeur >= minimum && valeur <= maximum) {
+                    return valeur;
+                }
+            } else {
+                scanner.next();
+            }
+            System.out.println("Veuillez saisir un entier entre " + minimum + " et " + maximum + ".");
+        }
+    }
 }
