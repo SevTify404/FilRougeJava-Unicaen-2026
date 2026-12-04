@@ -2,11 +2,11 @@ package games.tictactoe;
 
 public class TicTacToe {
 
-    protected String[][] grille;
-    private final String nomJoueurUn;
-    private final String nomJoueurDeux;
-    protected boolean joueurCourantEstJ1; // True si le coup suivant est celui du joueur 1, false sinon
-    protected String SEPARATEUR = " ";
+    private String[][] grille;
+    private String nomJoueurUn;
+    private String nomJoueurDeux;
+    private boolean joueurCourantEstJ1; // True si le coup suivant est celui du joueur 1, false sinon
+
     /**
      * Instancie un nouvel objet de type TicTacToe representant une partie
      * @param nomJoueurUn Le nom du premier joueur
@@ -22,9 +22,8 @@ public class TicTacToe {
     /**
      * Change le joueur actif pour l'autre joueur
      */
-    protected void changerJoueurActif() {
+    private void changerJoueurActif() {
         this.joueurCourantEstJ1 = !this.joueurCourantEstJ1;
-//        System.out.println("Joueur actif changé, new value : " + this.joueurCourantEstJ1);
     }
 
     /**
@@ -41,6 +40,11 @@ public class TicTacToe {
         return joueurCourantEstJ1 ? "Joueur 1" : "Joueur 2";
     }
 
+    /*
+    public void test() {
+        System.out.println(situationToString());
+    }
+    */
 
     /**
      * Execute un coup en plaçant le symbole du joueur courant sur la grille et change le joueur actif
@@ -71,20 +75,11 @@ public class TicTacToe {
     }
 
     /**
-     * Retourne le pattern gagnant par rapport au joueur
-     * @param estJ1 True si le joueur est le joueur 1, false sinon
-     * @return Le pattern gagnant, XXX ou OOO selon le joueur
-     */
-    protected String retrouverPatternGagnant(boolean estJ1){
-        return retrouverCaractereDeGrille(estJ1).repeat(3);
-    }
-
-    /**
      * Retourne le symbole correspondant au joueur
      * @param estJ1 True si le joueur est le joueur 1, false sinon
      * @return Le symbole "X" pour le joueur 1, "O" pour le joueur 2
      */
-    protected String retrouverCaractereDeGrille(boolean estJ1) {
+    private String retrouverCaractereDeGrille(boolean estJ1) {
         return estJ1 ? "X" : "O";
     }
 
@@ -100,7 +95,7 @@ public class TicTacToe {
     public boolean wins(boolean estJ1, int ligne, int colonne, int deltaLigne, int deltaColonne) {
 
         // On crée une String avec l'allignement gagnant afin de comparer avec l'alignement calculé
-        String patternGagnant = retrouverPatternGagnant(estJ1);
+        String patternGagnant = retrouverCaractereDeGrille(estJ1).repeat(3);
 
         // (row, column), (row + deltaRow, column + deltaColumn), (row + 2 × deltaRow, column +
         //2 × deltaColumn)
@@ -111,39 +106,6 @@ public class TicTacToe {
         return patternGagnant.equals(patternGrilleObtenu);
 
     }
-
-    /**
-     * Vérifie si un joueur a gagné en formant une ligne horizontale de 3 symboles alignés.
-     * @param estJ1 True si le joueur à vérifier est le joueur 1, false sinon
-     * @return True si le joueur a gagné avec une ligne horizontale, false sinon
-     */
-    protected boolean verifierLignesGagnantes(boolean estJ1) {
-        return wins(estJ1, 0, 0, 0, 1)
-                || wins(estJ1, 1, 0, 0, 1)
-                || wins(estJ1, 2, 0, 0, 1);
-    }
-
-    /**
-     * Vérifie si un joueur a gagné en formant une colonne verticale de 3 symboles alignés.
-     * @param estJ1 True si le joueur à vérifier est le joueur 1, false sinon
-     * @return True si le joueur a gagné avec une colonne verticale, false sinon
-     */
-    protected boolean verifierColonnesGagnantes(boolean estJ1) {
-        return wins(estJ1, 0, 0, 1, 0)
-                || wins(estJ1, 0, 1, 1, 0)
-                || wins(estJ1, 0, 2, 1, 0);
-    }
-
-    /**
-     * Vérifie si un joueur a gagné en formant une diagonale de 3 symboles alignés.
-     * @param estJ1 True si le joueur à vérifier est le joueur 1, false sinon
-     * @return True si le joueur a gagné avec une diagonale, false sinon
-     */
-    protected boolean verifierDiagonalesGagnantes(boolean estJ1) {
-        return wins(estJ1, 0, 0, 1, 1)
-                || wins(estJ1, 2, 0, -1, 1);
-    }
-
 
     /**
      * Retourne le nom du gagnant si le jeu est terminé et que quelqu'un a gagné
@@ -158,49 +120,59 @@ public class TicTacToe {
 
         for (boolean joueurBool:  tabJoueurs) {
 
-            // Les combos possibles pour win
-            boolean victoire = verifierColonnesGagnantes(joueurBool) ||
-                    verifierLignesGagnantes(joueurBool) ||
-                    verifierDiagonalesGagnantes(joueurBool);
+            // les8 combos possibles pour win
+            boolean victoire = wins(joueurBool, 0, 0, 0, 1)
+                    || wins(joueurBool, 1, 0, 0, 1)
+                    || wins(joueurBool, 2, 0, 0, 1)
+                    || wins(joueurBool, 0, 0, 1, 0)
+                    || wins(joueurBool, 0, 1, 1, 0)
+                    || wins(joueurBool, 0, 2, 1, 0)
+                    || wins(joueurBool, 0, 0, 1, 1)
+                    || wins(joueurBool, 0, 2, 1, -1);
 
             if (victoire) {
                 return joueurBool ? this.nomJoueurUn : this.nomJoueurDeux;
             }
         }
+        /*
+        for (boolean joueur : tabJCourant) {
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    for (int deltaL = -1; deltaL <= 1; deltaL++) {
+                        for (int deltaC = -1; deltaC <= 1; deltaC++) {
+                            if (wins(joueur, i, j, deltaL, deltaC)) {
+                                return getPlayerWithBool(joueur);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+         */
         return null;
     }
 
     /**
-     * Construit l'en-tête de la représentation textuelle de la situation du jeu,
-     * contenant les numéros de colonnes.
-     * @return La chaîne représentant l'en-tête de la situation
+     * @return La situation actuelle du jeu sous forme de chaîne de caractères
      */
-    protected String dessinnerEnteteSituation() {
+    public String situationToString() {
+
+        String SEPARATION_HOR = " ";
         String situationString = "";
-        situationString += SEPARATEUR + SEPARATEUR;
+        situationString += SEPARATION_HOR + SEPARATION_HOR;
 
         // La ligne des nombres
-        situationString += ("0" + SEPARATEUR + "1" + SEPARATEUR + "2");
+        situationString += ("0" + SEPARATION_HOR + "1" + SEPARATION_HOR + "2");
         situationString += System.lineSeparator();
 
-        return situationString;
-    }
-
-    /**
-     * Construit la représentation textuelle du tableau de jeu en ajoutant le contenu
-     * de chaque case de la grille à la chaîne fournie.
-     * Les cases vides sont représentées par ".".
-     * @param situationString La chaîne de base contenant l'en-tête de la situation
-     * @return La chaîne complète représentant le tableau de jeu
-     */
-    protected String dessinerTableauSituation(String situationString) {
+        // Les lignes du tableau
         int ligneCourante = 0;
         for (String[] ligne : this.grille) {
             situationString += String.valueOf(ligneCourante);
-            situationString += SEPARATEUR;
+            situationString += SEPARATION_HOR;
             for (String elementCourant : ligne) {
                 situationString += elementCourant == null ? "." : elementCourant;
-                situationString += SEPARATEUR;
+                situationString += SEPARATION_HOR;
             }
 
             situationString += System.lineSeparator();
@@ -208,14 +180,7 @@ public class TicTacToe {
         }
 
         return situationString;
-    }
 
-
-    /**
-     * @return La situation actuelle du jeu sous forme de chaîne de caractères
-     */
-    public String situationToString() {
-        return dessinerTableauSituation(this.dessinnerEnteteSituation());
     }
 
     /**
