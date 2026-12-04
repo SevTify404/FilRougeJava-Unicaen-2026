@@ -1,10 +1,13 @@
 package games.factoredgames;
 
+import games.utils.Utils;
+
 import java.util.ArrayList;
+import java.util.List;
 
 public class TicTacToeWithHints extends TicTacToe {
 
-    private ArrayList<Integer> hints;
+    private List<Integer> hints;
 
     /**
      * Instancie un nouvel objet de type TicTacToe representant une partie
@@ -20,7 +23,7 @@ public class TicTacToeWithHints extends TicTacToe {
      * Met à jour le cache des indices avec la liste fournie.
      * @param hints La liste des indices à stocker
      */
-    private void setHints(ArrayList<Integer> hints) {
+    private void setHints(List<Integer> hints) {
         this.hints = hints;
     }
 
@@ -28,7 +31,7 @@ public class TicTacToeWithHints extends TicTacToe {
      * Retourne le cache des indices courants.
      * @return La liste des indices mis en cache, peut être null si non encore calculé
      */
-    public ArrayList<Integer> getHints() {
+    public List<Integer> getHints() {
         return hints;
     }
 
@@ -65,7 +68,7 @@ public class TicTacToeWithHints extends TicTacToe {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 if (this.grille[i][j] == null) {
-                    listeCasesVides.add(positionVersEntierBase3(i, j));
+                    listeCasesVides.add(Utils.positionVersEntierBase3(i, j));
                 }
             }
         }
@@ -135,7 +138,7 @@ public class TicTacToeWithHints extends TicTacToe {
      * gagnant n'est possible avant au moins 2 tours complets.
      * @return Une liste d'entiers représentant les positions des coups gagnants (0-8)
      */
-    public ArrayList<Integer> hints() {
+    public List<Integer> hints() {
 
         ArrayList<Integer> localHints = new ArrayList<>();
 
@@ -153,8 +156,8 @@ public class TicTacToeWithHints extends TicTacToe {
         // Pour chaque case vide on simule un coup
         for (int caseBase3 : listeCasesVides) {
             boolean coupPotentiellementGagnant = this.coupGagnant(
-                    this.trouverLigneDepuisEntierBase3(caseBase3),
-                    this.trouverColonneDepuisEntierBase3(caseBase3)
+                    Utils.trouverLigneDepuisEntierBase3(caseBase3),
+                    Utils.trouverColonneDepuisEntierBase3(caseBase3)
             );
 
             // Si le coup est gagnant on l'ajoute au tableau
@@ -223,7 +226,7 @@ public class TicTacToeWithHints extends TicTacToe {
                 // Un peu brutal mais bon....
                 situationString +=
                         elementCourant == null ?
-                        this.hintsContains(positionVersEntierBase3(l, c)) ?
+                        this.hintsContains(Utils.positionVersEntierBase3(l, c)) ?
                                 "!" : "."
                         :
                         elementCourant;
